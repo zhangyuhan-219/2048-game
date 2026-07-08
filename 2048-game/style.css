@@ -1,0 +1,221 @@
+* {
+	/* 宽高包含内边距和外边距,方便计算,布局更稳定 */
+	box-sizing: border-box;
+	/* 禁止选中文字,提升游戏体验*/
+	user-select: none;
+}
+
+body {
+	background-image: linear-gradient(to bottom, #b1daea, #a0dbff, #ffeaed, pink);
+	min-height: 100vh;
+	margin: 0;
+	display: flex;
+	justify-content: center;
+	align-content: center;
+	flex-wrap: wrap;
+	font-family: 楷体;
+}
+
+.game-container {
+	width: 100%;
+	max-width: 600px;
+	padding: 20px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.header {
+	width: 100%;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 20px;
+}
+
+.title {
+	font-size: 30px;
+	font-weight: 500;
+	color: #3e3d3a;
+}
+
+.score-box {
+	font-size: 25px;
+	padding: 8px 20px;
+	text-align: center;
+	display: flex;
+	align-items: center;
+}
+
+.score-lable {
+	font-size: 20px;
+}
+
+.score-value {
+	margin: 10px;
+	font-weight: 200;
+}
+
+.board-wrapper {
+	background: #f9f6f2;
+	border-radius: 25px;
+	padding: 12px;
+	width: 100%;
+	aspect-ratio: 1 / 1;
+	box-shadow: 0 8px 0 #cfc7c0;
+	touch-action: none;
+	/* 禁止触摸 */
+}
+
+/* 设置网络容器,能自动调节 */
+.grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	grid-template-rows: repeat(4, 1fr);
+	gap: 12px;
+	width: 100%;
+	height: 100%;
+}
+
+/* 网格的每个格子 */
+.cell {
+	background: rgba(238, 228, 218, 0.35);
+	border-radius: 8px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	font-size: 2rem;
+	font-weight: 700;
+	color: #776e65;
+	aspect-ratio: 1 / 1;
+}
+
+/* 空格子 */
+.cell.empty {
+	background: rgba(238, 228, 218, 0.35);
+	color: transparent;
+}
+
+/* 设置不同的颜色值 */
+.cell[data-value="2"] {
+	background: #eee4da;
+	color: #776e65;
+}
+
+.cell[data-value="4"] {
+	background: #ede0c8;
+	color: #776e65;
+}
+
+.cell[data-value="8"] {
+	background: #f2b179;
+	color: #f9f6f2;
+}
+
+.cell[data-value="16"] {
+	background: #f59563;
+	color: #f9f6f2;
+}
+
+.cell[data-value="32"] {
+	background: #f67c5f;
+	color: #f9f6f2;
+}
+
+.cell[data-value="64"] {
+	background: #f65e3b;
+	color: #f9f6f2;
+}
+
+.cell[data-value="128"] {
+	background: #edcf72;
+	color: #f9f6f2;
+	font-size: 1.8rem;
+}
+
+.cell[data-value="256"] {
+	background: #edcc61;
+	color: #f9f6f2;
+	font-size: 1.8rem;
+}
+
+.cell[data-value="512"] {
+	background: #edc850;
+	color: #f9f6f2;
+	font-size: 1.8rem;
+}
+
+.cell[data-value="1024"] {
+	background: #edc53f;
+	color: #f9f6f2;
+	font-size: 1.5rem;
+}
+
+.cell[data-value="2048"] {
+	background: #edc22e;
+	color: #f9f6f2;
+	font-size: 1.5rem;
+}
+
+.control-row {
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	margin-top: 20px;
+	gap: 16px;
+}
+
+.btn {
+	background-image: linear-gradient(to right, #b1daea, #a0dbff, #ffccd4, pink);
+	color: #f9f6f2;
+	border: none;
+	border-radius: 8px;
+	padding: 12px 24px;
+	font-size: 1.1rem;
+	font-weight: 600;
+	box-shadow: 0 5px 0 #cfc7c0;
+	/* 鼠标指针转变成手指形状 */
+	cursor: pointer;
+	/* 点击时按钮变动 */
+	transition: 0.08s linear;
+	flex: 1;
+	text-align: center;
+}
+
+.btn-restart {
+	transform: translateY(4px);
+	box-shadow: 0 0px 0 #cfc7c0;
+}
+
+.hint {
+	color: #3e3d3a;
+	font-size: 0.9rem;
+	opacity: 0.8;
+	margin-top: 15px;
+}
+
+.gameover-msg {
+	color: #776e65;
+	font-weight: 700;
+	font-size: 12px;
+	margin-top: 10px;
+}
+
+/* 手机适配 */
+@media (max-width: 480px) {
+	.title {
+		font-size: 2.2rem;
+	}
+
+	.cell {
+		font-size: 1.6rem;
+	}
+
+	.grid {
+		gap: 8px;
+	}
+
+	.board-wrapper {
+		padding: 8px;
+	}
+}
